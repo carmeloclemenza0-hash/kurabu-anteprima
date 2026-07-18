@@ -2621,6 +2621,8 @@
         if (id === "analisi") renderAnalisi();
         if (id === "imp") ccRender();
         if (window.innerWidth <= 1024) closeNav();
+        // ogni cambio di sezione riparte dall'inizio (in cima)
+        window.scrollTo(0, 0);
       }
       function toggleNav() {
         document.getElementById("app").classList.toggle("closed");
