@@ -170,6 +170,15 @@
         background: var(--logo) center / contain no-repeat #e9e6e1;
         box-shadow: var(--shadow-sm);
       }
+      /* Su mobile il menu è un overlay a schermo intero: il logo grande spingeva
+         il tasto tema (in fondo) sotto il bordo. C'è già il mini-logo in alto,
+         quindi qui lo rimpiccioliamo così tutto il menu sta in una schermata. */
+      @media (max-width: 1024px) {
+        .brandplate {
+          width: 84px;
+          align-self: center;
+        }
+      }
       /* logo mini sempre visibile nella barra in alto (ogni formato) */
       .topband .brandmini {
         height: 34px;
