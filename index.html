@@ -1882,6 +1882,330 @@
         color: var(--faint);
         font-style: italic;
       }
+
+      /* ===== WhatsApp · Il filo diretto =====
+         La chat dentro il telefono usa i colori VERI di WhatsApp (verde, bolle
+         chiare) e non i token del tema: la scena funziona solo se si riconosce
+         WhatsApp al primo sguardo. Cornice, titoli e testi restano Kurabu. */
+      .watabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .watab {
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--muted);
+        background: transparent;
+        border: 1px solid var(--line2);
+        border-radius: 999px;
+        padding: 8px 15px;
+        transition:
+          color 0.15s,
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .watab:hover {
+        border-color: var(--brass);
+        color: var(--ink);
+      }
+      .watab[aria-selected="true"] {
+        background: var(--brass);
+        border-color: var(--brass);
+        color: var(--on-brass);
+      }
+      .watab:focus-visible {
+        outline: 2px solid var(--brass);
+        outline-offset: 2px;
+      }
+
+      .walayout {
+        display: grid;
+        grid-template-columns: minmax(0, 296px) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 48px);
+        align-items: start;
+      }
+      /* sotto i 900px il telefono va SOPRA il testo, senò si schiaccia */
+      @media (max-width: 900px) {
+        .walayout {
+          grid-template-columns: 1fr;
+        }
+        .waphone {
+          margin: 0 auto;
+        }
+      }
+
+      .waphone {
+        width: 100%;
+        max-width: 296px;
+        border: 9px solid var(--surface2);
+        outline: 1px solid var(--line2);
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: #ece5dd;
+      }
+      .wascene[hidden] {
+        display: none;
+      }
+
+      .wabar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: #075e54;
+        color: #fff;
+        padding: 9px 11px;
+      }
+      .wabar .waav {
+        flex: none;
+        width: 29px;
+        height: 29px;
+        border-radius: 50%;
+        background: var(--brass);
+        color: #1b1c1f;
+        display: grid;
+        place-items: center;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.76rem;
+      }
+      .wabar .wanm {
+        font-weight: 600;
+        font-size: 0.84rem;
+        line-height: 1.2;
+      }
+      .wabar .wast {
+        font-size: 0.66rem;
+        opacity: 0.72;
+      }
+
+      .wachat {
+        background: #ece5dd;
+        background-image: radial-gradient(
+          circle at 20% 30%,
+          rgba(0, 0, 0, 0.022) 0 2px,
+          transparent 2px
+        );
+        background-size: 26px 26px;
+        padding: 13px 10px 17px;
+        min-height: 344px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 0.77rem;
+        line-height: 1.42;
+        color: #111b21;
+      }
+      .wamsg {
+        max-width: 86%;
+        border-radius: 8px;
+        padding: 6px 8px 4px;
+        box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.14);
+      }
+      .wamsg.in {
+        background: #fff;
+        align-self: flex-start;
+        border-top-left-radius: 2px;
+      }
+      .wamsg.out {
+        background: #d9fdd3;
+        align-self: flex-end;
+        border-top-right-radius: 2px;
+      }
+      .wamsg .wah {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+      .wamsg .wadl {
+        display: block;
+        margin: 6px 0;
+        color: #3b4a54;
+      }
+      .wamsg .wat {
+        display: block;
+        font-size: 0.6rem;
+        color: #667781;
+        text-align: right;
+        margin-top: 3px;
+      }
+      .wamsg .wat .ck {
+        color: #53bdeb;
+        font-size: 0.68rem;
+        letter-spacing: -0.12em;
+      }
+      /* i bottoni del template: attaccati sotto la bolla, separati da una linea */
+      .wact {
+        display: block;
+        margin: 6px -8px -4px;
+        padding: 7px 8px;
+        border-top: 1px solid rgba(0, 0, 0, 0.09);
+        color: #027eb5;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+      .wact.hot {
+        background: rgba(2, 126, 181, 0.09);
+      }
+
+      /* scena 3: il telefono esce da WhatsApp e mostra la pagina di disdetta,
+         che invece segue il tema del mockup — è una pagina del prodotto */
+      .wanav {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--surface2);
+        color: var(--muted);
+        padding: 9px 11px;
+        font-size: 0.68rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .wanav b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .wapage {
+        background: var(--bg);
+        min-height: 344px;
+        padding: 26px 18px;
+        text-align: center;
+      }
+      .wapage .wamark {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        margin: 6px auto 14px;
+        display: grid;
+        place-items: center;
+        background: color-mix(in srgb, var(--ok) 20%, transparent);
+        color: var(--ok);
+        font-size: 1.15rem;
+      }
+      .wapage h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin: 0 0 8px;
+        color: var(--ink);
+      }
+      .wapage p {
+        color: var(--muted);
+        font-size: 0.76rem;
+        margin: 0 auto;
+        max-width: 30ch;
+        line-height: 1.5;
+      }
+      .wapage .wadet {
+        margin-top: 16px;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        font-size: 0.74rem;
+        color: var(--ink);
+        text-align: left;
+      }
+      .wapage .wadet span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.66rem;
+      }
+
+      .wasay {
+        padding-top: 2px;
+      }
+      .wanote[hidden] {
+        display: none;
+      }
+      .waquote {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+        line-height: 1.16;
+        margin: 0 0 12px;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      .waquote b {
+        color: var(--brass);
+        font-weight: 700;
+      }
+      .wabody {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin: 0 0 18px;
+        max-width: 48ch;
+      }
+      .wapts {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .wapts li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 0.88rem;
+        color: var(--ink);
+        line-height: 1.45;
+      }
+      .wapts .dt {
+        flex: none;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brass);
+        margin-top: 7px;
+      }
+
+      /* la riga di sala della scena 3: il tavolo che torna libero */
+      .wasala {
+        margin-top: 20px;
+      }
+      .wasala .wslab {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      .wsrow {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        background: var(--sunk);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 9px;
+        font-size: 0.85rem;
+      }
+      .wsrow .wsh {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--brass);
+      }
+      .wsrow.gone {
+        opacity: 0.6;
+      }
+      .wsrow.gone .wsnm {
+        text-decoration: line-through;
+      }
+      .wsrow .wsfree {
+        margin-left: auto;
+        color: var(--ok);
+        font-weight: 600;
+        font-size: 0.78rem;
+      }
     </style>
 
     <div class="app" data-mode="dark" id="app">
@@ -1930,6 +2254,22 @@
               ></span>
               Sala &middot; staff
             </button>
+            <button class="navbtn" onclick="nav('whatsapp', this)">
+              <span class="ico"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20.5 11.6a8 8 0 0 1-11.7 7.1L4 20l1.4-4.6A8 8 0 1 1 20.5 11.6z"
+                  /></svg
+              ></span>
+              WhatsApp
+            </button>
             <button class="navbtn" onclick="nav('analisi', this)">
               <span class="ico"
                 ><svg
@@ -1942,7 +2282,7 @@
                   <path d="M4 19V5M4 19h16" />
                   <path d="M8 16v-4M13 16V8M18 16v-7" /></svg
               ></span>
-              Analisi AI
+              Analisi
             </button>
             <button class="navbtn" onclick="nav('turni', this)">
               <span class="ico"
@@ -2016,7 +2356,7 @@
               role="img"
               aria-label="Kurabu Stazione"
             ></div>
-            <span class="url" id="url">kurabu.app<b>/prenota</b></span>
+            <span class="url" id="url">kurabu.it<b>/prenota</b></span>
             <span class="who" id="who">Vista cliente</span>
           </div>
 
@@ -2026,7 +2366,7 @@
               <span class="eyebrow">Prenota un tavolo</span>
               <h1 class="title">Ti aspettiamo in Stazione</h1>
               <p class="lead">
-                Scegli turno e orario: ti confermiamo per email. Cucina
+                Scegli turno e orario: ti confermiamo su WhatsApp. Cucina
                 siciliana, pinsa, fritti e i dolci DUCI.
               </p>
               <div class="railrule"></div>
@@ -2234,9 +2574,198 @@
             </div>
           </section>
 
-          <!-- ANALISI AI -->
+          <!-- WHATSAPP -->
+          <section class="view page" id="v-whatsapp" hidden>
+            <span class="eyebrow">WhatsApp &middot; per il cliente</span>
+            <h1 class="title">Il filo diretto</h1>
+            <p class="lead">
+              Il numero che i clienti già usano diventa il canale del locale:
+              risponde da solo, conferma da solo, e libera i tavoli da solo.
+            </p>
+            <div class="railrule"></div>
+
+            <div class="watabs">
+              <button
+                class="watab"
+                aria-selected="true"
+                onclick="waScene(0, this)"
+              >
+                Ti scrivono di notte
+              </button>
+              <button
+                class="watab"
+                aria-selected="false"
+                onclick="waScene(1, this)"
+              >
+                La conferma
+              </button>
+              <button
+                class="watab"
+                aria-selected="false"
+                onclick="waScene(2, this)"
+              >
+                Non può venire
+              </button>
+            </div>
+
+            <div class="walayout">
+              <div class="waphone">
+                <!-- scena 1 · il bot risponde di notte -->
+                <div class="wascene" id="wa-0">
+                  <div class="wabar">
+                    <span class="waav">KS</span>
+                    <span>
+                      <span class="wanm">Kurabu Stazione</span>
+                      <span class="wast">online</span>
+                    </span>
+                  </div>
+                  <div class="wachat">
+                    <div class="wamsg out">
+                      Ciao, avete posto sabato sera in 4?
+                      <span class="wat"
+                        >23:47 <span class="ck">&check;&check;</span></span
+                      >
+                    </div>
+                    <div class="wamsg in">
+                      Ciao! Per prenotare un tavolo tocca il pulsante qui sotto:
+                      è veloce e ti confermiamo tutto qui su WhatsApp. 🍽️
+                      <span class="wat">23:47</span>
+                      <span class="wact hot">🔗 Prenota ora</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- scena 2 · il template di conferma -->
+                <div class="wascene" id="wa-1" hidden>
+                  <div class="wabar">
+                    <span class="waav">KS</span>
+                    <span>
+                      <span class="wanm">Kurabu Stazione</span>
+                      <span class="wast">online</span>
+                    </span>
+                  </div>
+                  <div class="wachat">
+                    <div class="wamsg in">
+                      <span class="wah">Prenotazione confermata</span>
+                      Ciao Marco, ti aspettiamo da Kurabu Stazione!
+                      <span class="wadl">
+                        Quando: sabato 9 agosto, 20:30<br />
+                        Persone: 4<br />
+                        Codice: KRB-482
+                      </span>
+                      Se non puoi venire avvisaci dal pulsante qui sotto: liberi
+                      il tavolo in un attimo. Per modifiche, chiamaci.
+                      <span class="wat">23:49</span>
+                      <span class="wact">🔗 Disdici</span>
+                      <span class="wact">📞 Chiama il locale</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- scena 3 · ha toccato «Disdici»: siamo fuori da WhatsApp -->
+                <div class="wascene" id="wa-2" hidden>
+                  <div class="wanav">🔒 <b>kurabu.it</b>/d/clx7a9…</div>
+                  <div class="wapage">
+                    <div class="wamark">&check;</div>
+                    <h3>Prenotazione annullata</h3>
+                    <p>
+                      Grazie per averci avvisato: il tavolo torna subito
+                      disponibile per qualcun altro.
+                    </p>
+                    <div class="wadet">
+                      <span>Quando</span>
+                      sabato 9 agosto, 20:30
+                      <span style="margin-top: 7px">Persone</span>
+                      4 &middot; codice KRB-482
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wasay">
+                <div class="wanote" id="wn-0">
+                  <p class="waquote">
+                    Tu dormivi. Il cliente <b>ha già prenotato.</b>
+                  </p>
+                  <p class="wabody">
+                    Chi scrive al locale riceve risposta subito, a qualunque
+                    ora, con il link per prenotare. Nessuno deve stare al
+                    telefono.
+                  </p>
+                  <ul class="wapts">
+                    <li>
+                      <span class="dt"></span>Risponde una volta sola per
+                      numero: non diventa mai un bot invadente.
+                    </li>
+                    <li>
+                      <span class="dt"></span>Tu continui a usare WhatsApp come
+                      sempre — stesso numero, stessa app.
+                    </li>
+                    <li>
+                      <span class="dt"></span>Questa risposta non costa niente:
+                      rientra nella finestra gratuita.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="wanote" id="wn-1" hidden>
+                  <p class="waquote">
+                    Nessuno ha scritto niente <b>a mano.</b>
+                  </p>
+                  <p class="wabody">
+                    Appena la prenotazione è confermata, il messaggio parte da
+                    solo: giorno, orario, persone e codice. Con due pulsanti.
+                  </p>
+                  <ul class="wapts">
+                    <li>
+                      <span class="dt"></span>Arriva anche a chi non ti ha mai
+                      scritto prima, grazie ai modelli approvati da Meta.
+                    </li>
+                    <li>
+                      <span class="dt"></span>Chi non lascia l'email riceve
+                      comunque tutto: il telefono basta.
+                    </li>
+                    <li>
+                      <span class="dt"></span>Costo reale: circa 2 centesimi e
+                      mezzo a conferma.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="wanote" id="wn-2" hidden>
+                  <p class="waquote">
+                    Un tavolo recuperato invece di <b>un buco alle 20:30.</b>
+                  </p>
+                  <p class="wabody">
+                    Il cliente disdice da solo, dal pulsante. Non deve chiamare,
+                    e tu non devi rispondere: in sala la riga si aggiorna da sé.
+                  </p>
+                  <div class="wasala">
+                    <span class="wslab">In sala, nello stesso momento</span>
+                    <div class="wsrow gone">
+                      <span class="wsh">20:30</span>
+                      <span class="wsnm">Marco R. &middot; 4 persone</span>
+                      <span class="wsfree">tavolo libero</span>
+                    </div>
+                  </div>
+                  <ul class="wapts" style="margin-top: 18px">
+                    <li>
+                      <span class="dt"></span>Si può disdire fino a 10 minuti
+                      prima: dopo, si chiama e basta.
+                    </li>
+                    <li>
+                      <span class="dt"></span>La riga non sparisce dal registro:
+                      resta al suo posto, barrata.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ANALISI -->
           <section class="view page" id="v-analisi" hidden>
-            <span class="eyebrow">Analisi AI</span>
+            <span class="eyebrow">Analisi</span>
             <h1 class="title">Il tuo locale, in numeri</h1>
             <p class="lead">
               Insight calcolati dalle tue prenotazioni: quando lavori di più,
@@ -2530,7 +3059,7 @@
                 <div class="stop">
                   <div class="node"></div>
                   <span class="nm">WhatsApp</span
-                  ><span class="svc">scrive → lo indirizza al sito</span>
+                  ><span class="svc">risponde, indirizza e conferma</span>
                 </div>
                 <div class="stop hub">
                   <div class="node"></div>
@@ -2551,9 +3080,17 @@
             </div>
             <div class="branch">
               <div class="bx">
+                <div class="bt">Conferme WhatsApp</div>
+                <p>
+                  Il messaggio di conferma parte da solo, col pulsante per
+                  disdire. È il canale principale.
+                </p>
+                <span class="cost">Meta · ~10 €/mese</span>
+              </div>
+              <div class="bx">
                 <div class="bt">Email</div>
                 <p>
-                  La conferma al cliente parte da sola quando la sala approva.
+                  Stessa conferma via email, per chi la lascia: è facoltativa.
                 </p>
                 <span class="cost">Resend · gratis</span>
               </div>
@@ -2570,7 +3107,7 @@
                 <p>
                   Ogni notte una copia cifrata dei dati, al sicuro fuori sede.
                 </p>
-                <span class="cost">Cloudflare · gratis</span>
+                <span class="cost">GitHub · incluso</span>
               </div>
               <div class="bx">
                 <div class="bt">Hosting</div>
@@ -2603,8 +3140,17 @@
         imp: { url: "/staff/impostazioni", who: "Vista sala" },
         arch: { url: "/staff/come-funziona", who: "Vista sala" },
         analisi: { url: "/staff/analisi", who: "Vista sala" },
+        whatsapp: { url: "/", who: "Vista cliente" },
       };
-      var SECTIONS = ["cliente", "sala", "analisi", "turni", "imp", "arch"];
+      var SECTIONS = [
+        "cliente",
+        "sala",
+        "whatsapp",
+        "analisi",
+        "turni",
+        "imp",
+        "arch",
+      ];
       function nav(id, btn) {
         SECTIONS.forEach(function (k) {
           document.getElementById("v-" + k).hidden = k !== id;
@@ -2614,7 +3160,7 @@
         });
         if (btn) btn.setAttribute("aria-current", "true");
         document.getElementById("url").innerHTML =
-          "kurabu.app<b>" + META[id].url + "</b>";
+          "kurabu.it<b>" + META[id].url + "</b>";
         document.getElementById("who").textContent = META[id].who;
         if (id === "sala") renderSala();
         if (id === "turni") renderTurni();
@@ -2623,6 +3169,18 @@
         if (window.innerWidth <= 1024) closeNav();
         // ogni cambio di sezione riparte dall'inizio (in cima)
         window.scrollTo(0, 0);
+      }
+
+      // WhatsApp: le tre scene stanno tutte nell'HTML, qui si mostra e si nasconde
+      function waScene(i, btn) {
+        for (var k = 0; k < 3; k++) {
+          document.getElementById("wa-" + k).hidden = k !== i;
+          document.getElementById("wn-" + k).hidden = k !== i;
+        }
+        document.querySelectorAll(".watab").forEach(function (b) {
+          b.setAttribute("aria-selected", "false");
+        });
+        if (btn) btn.setAttribute("aria-selected", "true");
       }
       function toggleNav() {
         document.getElementById("app").classList.toggle("closed");
